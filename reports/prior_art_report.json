@@ -1,0 +1,305 @@
+{
+  "generated_at_utc": "2026-12-03T07:24:22Z",
+  "problem_id": "mo-499500",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "pending_api_response": {
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    "competing_pending_prs": {},
+    "pending_as_of": null
+  },
+  "mathoverflow_live_status": {
+    "question_id": 499500,
+    "title": "Is there a best one-variable approximation to commutativity (either from above or below)?",
+    "is_answered": false,
+    "answer_count": 0,
+    "creation_date_unix": 1755979786,
+    "link": "https://mathoverflow.net/questions/499500/is-there-a-best-one-variable-approximation-to-commutativity-either-from-above-o",
+    "tags": [
+      "lo.logic",
+      "ra.rings-and-algebras",
+      "model-theory",
+      "order-theory",
+      "noncommutative-rings"
+    ]
+  },
+  "zenodo_records": [
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.24566360",
+      "title": "Commutativity of Submonoid Quantales of Ring and Semiring Domains",
+      "publication_date": "2026-11-26",
+      "creators": [
+        "Levinstein, Salem"
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.21583419",
+      "title": "Some Generalization of Certain Commutativity Theorems on Semi-Prime Rings",
+      "publication_date": "2021-10-06",
+      "creators": [
+        "Ashok.R.Dhoble",
+        "Ranjana.A.Dhoble"
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.1016/j.jpaa.2015.09.003",
+      "title": "Commutativity",
+      "publication_date": "2016-05-01",
+      "creators": [
+        "Garner, Richard",
+        "López Franco, Ignacio"
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.5497756",
+      "title": "TimSoethout/cbc-artifacts: Artifacts for AGERE'21 paper \"Contract-Based Return-Value Commutativity: Safely exploiting contract-based commutativity for faster serializable transactions\"",
+      "publication_date": "2021-09-09",
+      "creators": [
+        "Tim Soethout"
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.17468015",
+      "title": "ANALYSIS OF THE POSSIBILITIES OF CONSTRUCTING A COMMUTATIVE VECTOR ALGEBRA",
+      "publication_date": "2025-10-28",
+      "creators": [
+        "Ibrayev A."
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.3594748",
+      "title": "Nominal Equational Problems Modulo Associativity, Commutativity and Associativity-Commutativity",
+      "publication_date": "2019-12-29",
+      "creators": [
+        "Washington L. de Carvalho Segundo"
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.7058421",
+      "title": "Veracity: Declarative Multicore Programming with Commutativity",
+      "publication_date": "2022-09-07",
+      "creators": [
+        "Chen, Adam",
+        "Fathololumi, Parisa",
+        "Koskinen, Eric",
+        "Pincus, Jared"
+      ]
+    },
+    {
+      "query": "\"one-variable\" \"commutativity\" \"rings\"",
+      "doi": "10.5281/zenodo.6638327",
+      "title": "RINGS White Paper",
+      "publication_date": "2022-06-17",
+      "creators": [
+        "RINGS Action Group"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-499500",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "all:\"one-variable\" AND all:\"commutativity\" AND all:\"rings\"",
+      "id": "http://arxiv.org/abs/2611.36325v1",
+      "title": "Covering systems for polynomial rings in one variable",
+      "published": "2026-11-26",
+      "authors": [
+        "Tommy Walker Mackay"
+      ]
+    },
+    {
+      "query": "all:\"one-variable\" AND all:\"commutativity\" AND all:\"rings\"",
+      "id": "http://arxiv.org/abs/1308.3430v4",
+      "title": "Centralizers in Ore extensions of polynomial rings",
+      "published": "2013-08-15",
+      "authors": [
+        "Johan Richter",
+        "Sergei Silvestrov"
+      ]
+    },
+    {
+      "query": "all:\"one-variable\" AND all:\"commutativity\" AND all:\"rings\"",
+      "id": "http://arxiv.org/abs/0709.0188v1",
+      "title": "Finite-dimensional modules for the polynomial ring in one variable as a vertex algebra",
+      "published": "2007-09-03",
+      "authors": [
+        "Kenichiro Tanabe"
+      ]
+    },
+    {
+      "query": "all:\"one-variable\" AND all:\"commutativity\" AND all:\"rings\"",
+      "id": "http://arxiv.org/abs/1304.3611v3",
+      "title": "Green Rings of Finite Dimensional Pointed Rank One Hopf algebras of Nilpotent Type",
+      "published": "2013-04-12",
+      "authors": [
+        "Zhihua Wang",
+        "Libin Li",
+        "Yinhuo Zhang"
+      ]
+    },
+    {
+      "query": "all:\"one-variable\" AND all:\"commutativity\" AND all:\"rings\"",
+      "id": "http://arxiv.org/abs/math/9907097v1",
+      "title": "Commutative Partial Differential Operators",
+      "published": "1999-07-14",
+      "authors": [
+        "Alex Kasman",
+        "Emma Previato"
+      ]
+    },
+    {
+      "query": "all:\"one-variable\" AND all:\"commutativity\" AND all:\"rings\"",
+      "id": "http://arxiv.org/abs/1401.1730v1",
+      "title": "2p-Commutator on differential operators of order p",
+      "published": "2014-01-04",
+      "authors": [
+        "Askar Dzhumadil'daev"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "Commutative unital rings elementarily equivalent to prescribed product rings",
+      "year": 2023,
+      "doi": "https://doi.org/10.4064/fm232-8-2023",
+      "authors": [
+        "Paola D’Aquino",
+        "Angus J. Macintyre"
+      ]
+    },
+    {
+      "title": "Axioms for Commutative Unital Rings Elementarily Equivalent to Restricted Products of Connected Rings",
+      "year": 2025,
+      "doi": "https://doi.org/10.1215/00294527-2025-0021",
+      "authors": [
+        "Jamshid Derakhshan",
+        "Angus J. Macintyre"
+      ]
+    },
+    {
+      "title": "Non-commutative deformation rings",
+      "year": 2016,
+      "doi": "https://doi.org/10.17077/etd.h858e5x4",
+      "authors": [
+        "Benjamin Paul Margolin",
+        "Miodrag C. Iovanov",
+        "Frauke M. Bleher",
+        "Dan Anderson",
+        "Victor Camillo"
+      ]
+    },
+    {
+      "title": "Absolute integral closures of commutative rings",
+      "year": 2022,
+      "doi": "https://doi.org/10.48550/arxiv.2212.06738",
+      "authors": [
+        "Matthé van der Lee"
+      ]
+    },
+    {
+      "title": "Embedding rings in completed graded rings 4. Commutative algebras",
+      "year": 1983,
+      "doi": "https://doi.org/10.1016/0021-8693(83)90068-6",
+      "authors": [
+        "George M. Bergman"
+      ]
+    },
+    {
+      "title": "p-adic Representations of Commutative Rings",
+      "year": 2013,
+      "doi": null,
+      "authors": [
+        "Samuel Volkweis Leite"
+      ]
+    }
+  ]
+}

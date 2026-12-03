@@ -1,0 +1,75 @@
+{
+  "title": "No Greatest One-Variable Sentence Forcing Commutativity in Unital Rings: A Formally Verified Disproof in Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    }
+  ],
+  "description": "<p>We present a completely self-contained, formally verified disproof in Lean 4 of the existence of a greatest one-variable first-order sentence forcing commutativity in unital rings (MathOverflow Question 499500, posed by Noah Schweber; formalized as OMA.S_mo_499500.main by @AndrewG179). In the one-variable fragment L^1_R of the first-order language of unital rings {+, *, -, 0, 1} (with variable re-binding under nested quantifiers), let A denote the set of sentences that imply commutativity over the theory of unital rings, ordered by semantic implication. We prove OMA.disproof, establishing that A has no greatest element.</p><p><strong>Proof Method:</strong> Given any candidate sentence phi in A with finite set of atomic integer polynomials P = polys(phi), choose a prime p exceeding the degree sum D = sum_{f in P} deg(f). Rather than invoking Jacobson's commutativity theorem, we observe that the elementary numeral sentence psi_p := forall x, bigvee_{k=0}^{p-1} (x - k = 0) forces commutativity in every unital ring (since integer multiples of 1 commute) and holds in the prime field F_p, whence maximality of phi yields F_p |= phi. We then construct the noncommutative free associative algebra R_p = F_p&lt;a, b&gt; = MonoidAlgebra (ZMod p) (FreeMonoid Bool) and prove from scratch via the shortlex total well-order on binary words that every non-scalar element x in R_p \\ F_p is transcendental over F_p (the shortlex-leading word of g(x) is m^{deg g} with nonzero coefficient g_{deg g} (x_m)^{deg g}). Because |bigcup_{bar{f} != 0} roots(bar{f})| <= D < p, F_p contains a generic element y_0 satisfying f(y_0) = 0 iff bar{f} = 0 in F_p[X] for all f in P. Pairing scalars identically and mapping every non-scalar of R_p to y_0 yields a 1-pebble back-and-forth equivalence on P between R_p and F_p, transferring F_p |= phi to the noncommutative ring R_p |= phi and yielding a contradiction.</p><p><strong>Verification:</strong> Complete 549-line (23,545-byte) Lean 4.33.1 + Mathlib disproof (OMA.disproof; 31 theorems/lemmas, 9 definitions/abbreviations, 1 instance; zero sorry, zero axiom, zero native_decide), independently cross-checked in 0.20 s via a pure-stdlib Python verifier across 3,150 shortlex monotonicity checks, 240 leading-monomial power checks, 288 transcendence evaluations over 8 primes, 36 prime-transfer verifications across 12 sentences, and 5 tight boundary sharpness witnesses at p = D.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "finite-variable logic",
+    "one-variable sentences",
+    "noncommutative rings",
+    "commutativity",
+    "free associative algebra",
+    "shortlex order",
+    "Ehrenfeucht-Fraisse game",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/499500",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Noah Schweber on MathOverflow 499500 (2025-08-23, unanswered); formalized in Lean 4 by @AndrewG179 as OMA.S_mo_499500.main in lefttosolve2/open-math-agents. Proof SHA-256: 02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d."
+}

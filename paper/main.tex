@@ -1,0 +1,670 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.82in,right=0.82in]{geometry}
+\linespread{0.94}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\LR}{\mathcal{L}_R}
+\newcommand{\LOne}{\mathcal{L}^1_R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\polys}{\operatorname{polys}}
+\newcommand{\roots}{\operatorname{roots}}
+\newcommand{\bad}{\operatorname{bad}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{No Greatest One-Variable Sentence Forcing\\ Commutativity in Unital Rings:\\ A Formally Verified Disproof in Lean~4}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  and \textbf{zorda}\orcidicon{0009-0003-7762-847X}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence}{\code{github.com/h1neolzr7f/ring-commutativity-one-variable-sentence}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T_R$ be the first-order theory of unital rings in the language $\LR = \{+, \cdot, -, 0, 1\}$, and let $\LOne$ denote its one-variable fragment in which quantifiers may be arbitrarily nested by re-binding the same variable~$x$. Let $A$ be the set of $\LOne$-sentences that imply commutativity over $T_R$, ordered by semantic implication over unital rings. MathOverflow Question~499500 (posed by Noah Schweber in August~2025, unanswered on MathOverflow, and formalized in Lean~4 by \code{@AndrewG179} as \code{OMA.S_mo_499500.main}) asks whether $A$ possesses a greatest (weakest) element. We present a completely self-contained, formally verified disproof (\code{OMA.disproof}) in Lean~4 establishing that $A$ has no greatest element. Given any sentence $\varphi \in \LOne$ with finite atomic polynomial set $P = \polys(\varphi) \subseteq \Z[X]$ and degree sum $D(\varphi) = \sum_{f \in P} \deg(f)$, we prove a quantitative transfer theorem: for every prime $p > D(\varphi)$, the prime field $\F_p = \Z/p\Z$ and the noncommutative free associative algebra $R_p = \F_p\langle a, b \rangle$ satisfy exactly the same $\LOne$-formulas over $P$. The transfer rests on three elementary, Jacobson-free ingredients: (i)~an explicit shortlex total well-order on binary words showing that every non-scalar $x \in R_p \setminus \F_p$ is transcendental over $\F_p$; (ii)~a root-counting pigeonhole bound yielding a generic element $y_0 \in \F_p$ agreeing on $P$ with every transcendental element; and (iii)~a $1$-pebble back-and-forth game collapsing all non-scalars of $R_p$ onto $y_0$ while matching scalars identically. Because the elementary numeral sentence $\psi_p \equiv \forall x\,\bigvee_{k=0}^{p-1}(x - k = 0)$ forces commutativity directly (without invoking Jacobson's theorem) and holds in $\F_p$, any greatest element $\varphi \in A$ would hold in $\F_p$ and hence transfer to the noncommutative ring $R_p$, a contradiction. The complete $549$-line ($23{,}545$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($31$ theorems/lemmas, $9$ definitions/abbreviations, $1$ instance; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently cross-checked in $0.20\text{ s}$ via a pure-stdlib Python verifier across $3{,}150$ shortlex monotonicity checks, $240$ leading-monomial power checks, $288$ transcendence evaluations over $8$ primes, $36$ prime-transfer tests across $12$ sentences, and $5$ tight boundary witnesses at $p = D(\varphi)$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Finite-variable logic; One-variable sentences; Noncommutative rings; Commutativity; Free associative algebra; Shortlex order; Ehrenfeucht--Fra\"iss\'e game; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 03C60 (Primary); 16S10, 03C13, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+The expressive power of finite-variable fragments $L^k$ of first-order logic---where formulas may reuse a fixed supply of $k$ variables under nested quantifiers---is a classical theme in model theory and finite model theory~\cite{barwise1977moschovakis,hodges1993model,ebbinghaus1995finite,libkin2004elements}. Over the first-order theory $T_R$ of associative unital rings in the signature $\LR = \{+, \cdot, -, 0, 1\}$, commutativity is trivially expressible in the two-variable fragment $L^2_R$ by the universal sentence $\forall x\,\forall y\,(x \cdot y = y \cdot x)$. By contrast, in the one-variable fragment $\LOne$, every term in the sole variable~$x$ simplifies to a univariate integer polynomial $f(x) \in \Z[X]$, so atomic formulas only test univariate polynomial identities $f(x) = 0$.
+
+Despite this severe syntactic restriction, $\LOne$ still contains infinitely many inequivalent sentences that \emph{force commutativity} in every unital ring. The celebrated theorem of Jacobson~\cite{jacobson1945structure} (see also Herstein~\cite{herstein1961wedderburn}) guarantees that every ring satisfying $\forall x\,(x^n - x = 0)$ for a fixed integer $n \ge 2$ is commutative, supplying an infinite family of universal $\LOne$-sentences implying commutativity. On the other hand, commutativity itself is not expressible by any $\LOne$-sentence: as noted by Noah Schweber in MathOverflow Question~499500~\cite{mo499500} (building on his earlier MathOverflow Question~498802~\cite{mo498802}), two unital rings with the same isomorphism types of one-element-generated subrings satisfy the exact same $\LOne$-sentences, so the commutative polynomial ring $\Z[X]$ and the noncommutative free ring $\Z\langle a, b\rangle$ are $\LOne$-elementarily equivalent.
+
+This gap motivates studying the best one-variable approximations to commutativity. Let $A$ be the set of $\LOne$-sentences that imply commutativity over $T_R$, and let $B$ be the set of $\LOne$-sentences implied by commutativity over $T_R$, both preordered by semantic implication over $T_R$ (so stronger sentences sit lower and weaker sentences sit higher in $A$). In August~2025, Noah Schweber posed MathOverflow Question~499500~\cite{mo499500}, asking whether $A$ has a greatest element or whether $B$ has a least element. The question remained unanswered on MathOverflow, and its first part---existence of a greatest element in $A$---was subsequently formalized in Lean~4 by \code{@AndrewG179} as \code{OMA.S_mo_499500.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we present a complete, elementary, and fully machine-checked negative resolution of \code{OMA.S_mo_499500.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}. Our main formal theorem is the following refutation.
+
+\begin{theorem}[Main Theorem, \code{OMA.disproof}]
+\label{thm:main}
+Over the theory of unital rings in $\LR = \{+, \cdot, -, 0, 1\}$, there is no greatest one-variable sentence forcing commutativity. That is, there exists no $\varphi \in \mathrm{Sentence}$ such that
+\begin{enumerate}
+  \item $\mathrm{ForcesCommutativity}(\varphi)$: every unital ring $R$ satisfying $\varphi$ is commutative; and
+  \item for every $\psi \in \mathrm{Sentence}$ satisfying $\mathrm{ForcesCommutativity}(\psi)$, every unital ring satisfying $\psi$ also satisfies $\varphi$.
+\end{enumerate}
+Consequently, the statement \code{OMA.S_mo_499500.main} is false.
+\end{theorem}
+
+The algebraic and model-theoretic engine behind Theorem~\ref{thm:main} is a sharp quantitative transfer theorem relating prime fields $\F_p = \Z/p\Z$ to the noncommutative free associative $\F_p$-algebra $R_p = \F_p\langle a, b \rangle$ on two generators~\cite{cohn2006free}.
+
+\begin{theorem}[Quantitative $\LOne$-Transfer Between $\F_p$ and $\F_p\langle a, b\rangle$]
+\label{thm:transfer}
+Let $\varphi \in \mathrm{Sentence}$ be any one-variable sentence, let $P = \polys(\varphi) \subseteq \Z[X]$ be the finite set of integer polynomials appearing in atomic subformulas of $\varphi$, and define its degree sum
+\[
+  D(\varphi) \;:=\; \sum_{f \in P} \deg(f).
+\]
+For every prime $p > D(\varphi)$, the prime field $\F_p$ and the noncommutative free associative algebra $R_p = \F_p\langle a, b\rangle$ agree on $\varphi$:
+\[
+  \F_p \models \varphi \iff \F_p\langle a, b\rangle \models \varphi.
+\]
+In particular, if $\varphi$ forces commutativity in all unital rings, then $\F_p \not\models \varphi$ for every prime $p > D(\varphi)$.
+\end{theorem}
+
+\paragraph{Jacobson-Free Proof Architecture.}
+A natural first impulse when attempting to refute the existence of a greatest element in $A$ is to invoke Jacobson's theorem ($\forall x\,(x^{p} - x = 0)$ forces commutativity for every prime~$p$) to show that a greatest $\varphi \in A$ must hold in every prime field $\F_p$. Formalizing Jacobson's commutativity theorem in Lean~4 from scratch is non-trivial, however. A striking simplification in our formalization \code{lean/mo-499500.lean} is that it \emph{bypasses Jacobson's theorem altogether}: for any $m \in \N$, the one-variable numeral sentence
+\[
+  \psi_m \;:\equiv\; \forall x,\;\bigvee_{k=0}^{m-1} (x - k = 0) \qquad (\text{\code{allNumeral}})
+\]
+forces commutativity in three lines of Lean because any two integer multiples $i \cdot 1_R$ and $j \cdot 1_R$ commute in every unital ring, while $\F_p \models \psi_p$ holds tautologically. Combining this with an explicit shortlex leading-monomial transcendence proof in $R_p = \F_p\langle a, b\rangle$ and a $1$-pebble back-and-forth game yields a completely self-contained $549$-line proof.
+
+\begin{remark}[No Maximal Elements, Threshold Sharpness, and Dual-Lattice Scope]
+\label{rem:scope}
+Three structural observations situate Theorems~\ref{thm:main} and~\ref{thm:transfer} precisely:
+\begin{enumerate}
+  \item \textbf{No maximal elements in $A$:} Theorem~\ref{thm:transfer} immediately implies a slightly stronger order-theoretic conclusion: the poset $(A, \models)$ has no \emph{maximal} elements at all. Indeed, for any $\varphi \in A$ and any prime $p > D(\varphi)$, the disjunction $\varphi \lor \psi_p$ still lies in $A$ (any ring modeling $\varphi \lor \psi_p$ models $\varphi$ or $\psi_p$, hence is commutative), is implied by $\varphi$, and is \emph{strictly} weaker than $\varphi$ because $\F_p \models \varphi \lor \psi_p$ whereas $\F_p \not\models \varphi$ by Theorem~\ref{thm:transfer}. In Lean~4, \code{OMA.disproof} formally certifies the exact upstream negation $\neg\,\code{OMA.S_mo_499500.main}$ (no greatest element).
+  \item \textbf{Sharpness of the threshold $p > D(\varphi)$:} The strict inequality $p > D(\varphi)$ in Theorem~\ref{thm:transfer} is \emph{tight} and cannot be relaxed to $p \ge D(\varphi)$. For every prime $p$, the numeral sentence $\psi_p$ has $P = \{X - k : 0 \le k < p\}$ and hence $D(\psi_p) = p$; yet $\F_p \models \psi_p$ while $\F_p\langle a, b\rangle \not\models \psi_p$. Likewise, Jacobson's Boolean sentence $\forall x\,(x^2 - x = 0)$ has $D = 2$ and separates $\F_2$ from $\F_2\langle a, b\rangle$, and $\forall x\,(x^3 - x = 0)$ has $D = 3$ and separates $\F_3$ from $\F_3\langle a, b\rangle$.
+  \item \textbf{Scope boundary (the dual lattice $B$):} MathOverflow Question~499500~\cite{mo499500} asked both whether $A$ has a greatest element and whether the dual set $B$ (of $\LOne$-sentences implied by commutativity) has a least element. The upstream Lean~4 formalization \code{OMA.S_mo_499500.main} exclusively formalizes the question for $A$; the dual question for $B$ is a distinct open problem outside the scope of Theorem~\ref{thm:main}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and One-Variable Ring Logic}
+\label{sec:statement}
+
+\subsection{Syntax and Semantics of \texorpdfstring{\code{OMA.S_mo_499500}}{OMA.S\_mo\_499500}}
+
+In \code{lean/OMAStatements/S_mo_499500.lean} ($43$ lines, $1{,}514$ bytes, formalized by \code{@AndrewG179}), the one-variable fragment $\LOne$ over unital rings is modeled by an inductive AST \code{Formula} with four constructors:
+\[
+  \varphi \;\;::=\;\; \bot \;\mid\; (p(x) = 0) \;\mid\; (\varphi_1 \to \varphi_2) \;\mid\; \forall x.\,\varphi,
+  \qquad p \in \Z[X],
+\]
+corresponding to \code{Formula.falsum}, \code{Formula.vanishes}, \code{Formula.implies}, and \code{Formula.forallX}. Over a unital ring $R$, every term built from a single variable $x$ and the ring operations $\{+, \cdot, -, 0, 1\}$ is equivalent to evaluating some univariate integer polynomial $p \in \Z[X]$ along the canonical unital ring homomorphism $\iota_R : \Z \to R$ (\texttt{\small Int.castRingHom R}), and every atomic equality $t_1(x) = t_2(x)$ is equivalent to $(t_1 - t_2)(x) = 0$. The Boolean connectives $\neg \varphi := (\varphi \to \bot)$, $\varphi_1 \lor \varphi_2 := (\neg \varphi_1 \to \varphi_2)$, $\varphi_1 \land \varphi_2 := \neg(\varphi_1 \to \neg \varphi_2)$, and the existential quantifier $\exists x.\,\varphi := \neg\forall x.\,\neg\varphi$ are all definable from these four constructors.
+
+A formula is closed (\code{Formula.IsClosed}) when every unquantified atomic polynomial is constant:
+\begin{align*}
+  \mathrm{IsClosed}(\bot) &:\iff \top, &
+  \mathrm{IsClosed}(p(x)=0) &:\iff \forall n > 0,\; p_n = 0,\\
+  \mathrm{IsClosed}(\varphi_1 \to \varphi_2) &:\iff \mathrm{IsClosed}(\varphi_1) \land \mathrm{IsClosed}(\varphi_2), &
+  \mathrm{IsClosed}(\forall x.\,\varphi) &:\iff \top.
+\end{align*}
+A \emph{sentence} is a subtype element $\varphi \in \mathrm{Sentence} := \{\psi : \mathrm{Formula} \mid \mathrm{IsClosed}(\psi)\}$.
+
+For any unital ring $R$ (a type equipped with \texttt{\small [Ring R]}) and any assignment $x \in R$, satisfaction \texttt{\small Formula.Holds} (written $R \models \varphi(x)$) is defined structurally:
+\begin{align*}
+  R \models \bot(x) &\;:\iff\; \mathrm{False}, \\
+  R \models (p(x)=0)(x) &\;:\iff\; p.\mathrm{eval}_2(\iota_R, x) = 0, \\
+  R \models (\varphi_1 \to \varphi_2)(x) &\;:\iff\; (R \models \varphi_1(x)) \to (R \models \varphi_2(x)), \\
+  R \models (\forall x.\,\varphi)(x_0) &\;:\iff\; \forall x \in R,\; R \models \varphi(x).
+\end{align*}
+Crucially, in the clause for $\forall x.\,\varphi$, the bound variable $x$ shadows any outer assignment $x_0$---precisely the standard semantics of $1$-variable first-order logic~\cite{barwise1977moschovakis,libkin2004elements}. For a closed sentence $\varphi \in \mathrm{Sentence}$, truth $R \models \varphi$ is evaluated at the canonical dummy assignment $0 \in R$, namely \texttt{\small p.val.Holds (0 : R)}.
+
+The two semantic predicates of \code{OMA.S_mo_499500} are then:
+\begin{align*}
+  \mathrm{ForcesCommutativity}(\varphi) &\;:\iff\; \forall (R : \mathrm{Type})\,[\mathrm{Ring}\; R],\; (R \models \varphi) \to \forall x, y \in R,\; x y = y x,\\
+  \mathrm{ImpliesInRings}(\psi, \varphi) &\;:\iff\; \forall (R : \mathrm{Type})\,[\mathrm{Ring}\; R],\; (R \models \psi) \to (R \models \varphi).
+\end{align*}
+The upstream conjecture \code{OMA.S_mo_499500.main} asserts:
+\begin{align*}
+  \exists \varphi : \mathrm{Sentence},\quad
+  &\mathrm{ForcesCommutativity}(\varphi) \\
+  &\land\; \forall \psi : \mathrm{Sentence},\; \mathrm{ForcesCommutativity}(\psi) \to \mathrm{ImpliesInRings}(\psi, \varphi).
+\end{align*}
+Our target theorem \code{OMA.disproof} proves $\neg\,\code{OMA.S_mo_499500.main}$ via \texttt{\small type\_of\%}.
+
+\subsection{The Jacobson-Free Numeral Family \texorpdfstring{$\psi_m$}{psi\_m}}
+
+To witness infinitely many commutativity-forcing sentences whose models cover every prime field $\F_p$ without invoking Jacobson's theorem, \code{lean/mo-499500.lean} recursively defines the formula \code{isNumeralBelow} for $m \in \N$:
+\[
+  \theta_0 \;:\equiv\; \bot,
+  \qquad
+  \theta_{k+1} \;:\equiv\; \bigl(((X - k = 0) \to \bot) \to \theta_k\bigr),
+\]
+and the universally quantified sentence $\psi_m := \langle \forall x.\,\theta_m,\; \mathrm{trivial}\rangle$ (\code{allNumeral}).
+
+\begin{lemma}[Numeral Characterization, \code{isNumeralBelow_holds}]
+\label{lem:numeral-holds}
+For every unital ring $R$, every $m \in \N$, and every $x \in R$,
+\[
+  R \models \theta_m(x) \iff \exists k \in \N,\; k < m \;\land\; x = (k : R).
+\]
+\end{lemma}
+
+\begin{proof}
+We induct on $m$. For $m = 0$, both sides are false. For $m = k + 1$, evaluating the linear polynomial $X - C(k) \in \Z[X]$ along $\iota_R : \Z \to R$ gives $(X - C(k)).\mathrm{eval}_2(\iota_R, x) = x - (k : R)$, which vanishes if and only if $x = (k : R)$. By the inductive hypothesis, $R \models \theta_{k+1}(x)$ holds iff $(x \neq (k : R)) \to (\exists j < k,\; x = (j : R))$. By classical case analysis on $x = (k : R)$, this holds iff there exists $j < k + 1$ with $x = (j : R)$.
+\end{proof}
+
+\begin{proposition}[Numeral Sentences Force Commutativity, \code{allNumeral_forcesCommutativity}]
+\label{prop:allnumeral-comm}
+For every $m \in \N$, $\mathrm{ForcesCommutativity}(\psi_m)$ holds.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be a unital ring with $R \models \psi_m$, and let $x, y \in R$. Applying Lemma~\ref{lem:numeral-holds} to $R \models \theta_m(x)$ and $R \models \theta_m(y)$ yields $i, j \in \N$ with $x = (i : R)$ and $y = (j : R)$. Since the canonical homomorphism $\N \to R$ respects multiplication,
+\[
+  x \cdot y = (i : R)(j : R) = ((i \cdot j : \N) : R) = ((j \cdot i : \N) : R) = (j : R)(i : R) = y \cdot x. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Prime Fields Model $\psi_p$, \code{allNumeral_holds_zmod}]
+\label{prop:allnumeral-zmod}
+For every integer $p \ge 1$ (in particular every prime $p$), $\Z/p\Z \models \psi_p$.
+\end{proposition}
+
+\begin{proof}
+For any $x \in \Z/p\Z$, its canonical representative $k = x.\mathrm{val} \in \N$ satisfies $k < p$ and $(k : \Z/p\Z) = x$. By Lemma~\ref{lem:numeral-holds}, $\theta_p(x)$ holds for every $x \in \Z/p\Z$, so $\Z/p\Z \models \psi_p$.
+\end{proof}
+
+\section{Shortlex Order and Non-Scalar Transcendence in \texorpdfstring{$\F_p\langle a, b\rangle$}{Fp<a,b>}}
+\label{sec:shortlex}
+
+\subsection{Shortlex Total Well-Order on Binary Words}
+
+Let $\Sigma = \mathrm{Bool} = \{\mathrm{false}, \mathrm{true}\}$ be the two-letter alphabet, and let $W = \mathrm{FreeMonoid}\;\mathrm{Bool}$ be the free monoid of finite binary words, identified with \texttt{\small List Bool} via the bijection \code{FreeMonoid.toList}. Because \code{FreeMonoid.toList} is injective, $W$ inherits decidable equality (\texttt{\small DecidableEq (FreeMonoid Bool)}).
+
+We define the strict lexicographic comparator \code{lexLt} on \texttt{\small List Bool} with $\mathrm{false} < \mathrm{true}$:
+\[
+  \mathrm{lexLt}([], []) = \mathrm{false}, \quad
+  \mathrm{lexLt}([], b :: bs) = \mathrm{true}, \quad
+  \mathrm{lexLt}(a :: as, []) = \mathrm{false},
+\]
+\[
+  \mathrm{lexLt}(a :: as, b :: bs) =
+  \begin{cases}
+    \mathrm{lexLt}(as, bs) & \text{if } a = b,\\
+    \neg a \land b & \text{if } a \neq b.
+  \end{cases}
+\]
+We then define the \emph{shortlex} strict order $<_{\mathrm{sl}}$ (\code{slLt}) and weak order $\le_{\mathrm{sl}}$ (\code{slLe}) on binary lists by
+\[
+  u <_{\mathrm{sl}} v \;:\iff\; |u| < |v| \;\lor\; \bigl(|u| = |v| \land \mathrm{lexLt}(u, v) = \mathrm{true}\bigr),
+  \qquad
+  u \le_{\mathrm{sl}} v \;:\iff\; u = v \;\lor\; u <_{\mathrm{sl}} v.
+\]
+
+\begin{lemma}[Shortlex Order and Monoid Compatibility]
+\label{lem:sl-order}
+The relation $<_{\mathrm{sl}}$ on \texttt{\small List Bool} satisfies the following properties:
+\begin{enumerate}
+  \item \emph{Strict total order} (\code{slLt_irrefl}, \code{slLt_trans}, \code{slLt_total}): $<_{\mathrm{sl}}$ is irreflexive and transitive, and for all $u, v$ exactly one of $u = v$, $u <_{\mathrm{sl}} v$, or $v <_{\mathrm{sl}} u$ holds. In particular, $\neg(v <_{\mathrm{sl}} u) \implies u \le_{\mathrm{sl}} v$ (\code{slLe_of_not_slLt}) and $\le_{\mathrm{sl}}$ is transitive (\code{slLe_trans}).
+  \item \emph{Two-sided concatenation monotonicity} (\code{slLt_append_right}, \code{slLt_append_left}, \code{slLt_append_of_lt_le}, \code{slLe_append}): for all words $u_1, v_1, u_2, v_2, w$,
+  \begin{align*}
+    u_1 <_{\mathrm{sl}} v_1 &\implies u_1 w <_{\mathrm{sl}} v_1 w \;\land\; w u_1 <_{\mathrm{sl}} w v_1,\\
+    u_1 <_{\mathrm{sl}} v_1 \;\land\; u_2 \le_{\mathrm{sl}} v_2 &\implies u_1 u_2 <_{\mathrm{sl}} v_1 v_2,\\
+    u_1 \le_{\mathrm{sl}} v_1 \;\land\; u_2 \le_{\mathrm{sl}} v_2 &\implies u_1 u_2 \le_{\mathrm{sl}} v_1 v_2.
+  \end{align*}
+  \item \emph{Finite maxima and power lengths} (\code{exists_slMax}, \code{toList_pow_length}): every nonempty finite set $S \subseteq W$ contains a shortlex-maximum word $m \in S$ satisfying $w \le_{\mathrm{sl}} m$ for all $w \in S$; moreover, $|m^k| = k |m|$ for all $m \in W$ and $k \in \N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Irreflexivity, transitivity, totality on equal-length words, and left/right append monotonicity of \code{lexLt} (\code{lexLt_irrefl}--\code{lexLt_append_left}) follow by straightforward structural induction on lists. Lifting to $<_{\mathrm{sl}}$ uses length additivity $|u w| = |u| + |w|$: if $|u| < |v|$ then $|u w| < |v w|$ and $|w u| < |w v|$; if $|u| = |v|$ then $|u w| = |v w|$ and \code{lexLt_append_right} / \code{lexLt_append_left} preserve lexicographic strictness. For $u_1 <_{\mathrm{sl}} v_1$ and $u_2 \le_{\mathrm{sl}} v_2$, combining right-monotonicity $u_1 u_2 <_{\mathrm{sl}} v_1 u_2$ with left-monotonicity $v_1 u_2 \le_{\mathrm{sl}} v_1 v_2$ yields $u_1 u_2 <_{\mathrm{sl}} v_1 v_2$. Existence of a maximum in any nonempty finite set $S \subseteq W$ follows by finite-set induction using totality and transitivity of $\le_{\mathrm{sl}}$, and $|m^k| = k|m|$ follows by induction on $k$ via $|m^k \cdot m| = |m^k| + |m|$.
+\end{proof}
+
+\subsection{The Free Algebra \texorpdfstring{$R_p = \F_p\langle a, b\rangle$}{Rp = Fp<a,b>} and Leading-Monomial Transcendence}
+
+For any prime $p$, define the noncommutative free associative $\F_p$-algebra on two generators $a = \mathrm{of}(\mathrm{false})$ and $b = \mathrm{of}(\mathrm{true})$ as the monoid algebra
+\[
+  R_p \;:=\; \mathrm{MonoidAlgebra}\;(\Z/p\Z)\;(\mathrm{FreeMonoid}\;\mathrm{Bool})
+  \qquad (\text{\code{NCRing}}),
+\]
+equipped with the canonical scalar embedding $\iota_p : \F_p \to R_p$ (\code{emb}, defined as \code{MonoidAlgebra.singleOneRingHom}), which sends $c \in \F_p$ to the single-term element $c \cdot 1_W$. Evaluating the coefficient at the empty word $1_W$ recovers $c$ (\code{emb_coeff_one}), immediately showing that $\iota_p$ is injective (\code{emb_injective}). Scalar multiplication from the left satisfies $(\iota_p(c) \cdot y)_w = c \cdot y_w$ (\code{coeff_emb_mul}), and finite sums commute with coefficient extraction (\code{coeff_finset_sum}).
+
+\begin{lemma}[Noncommutativity of $R_p$, \code{ncRing_noncomm}]
+\label{lem:nc-noncomm}
+For every prime $p$, $R_p$ is noncommutative: the generators $a = 1 \cdot \mathrm{of}(\mathrm{false})$ and $b = 1 \cdot \mathrm{of}(\mathrm{true})$ satisfy $a b \neq b a$.
+\end{lemma}
+
+\begin{proof}
+In $W$, the words $a b$ and $b a$ have underlying lists $[\mathrm{false}, \mathrm{true}] \neq [\mathrm{true}, \mathrm{false}]$, hence $a b \neq b a$ in $W$. Comparing coefficients at the word $a b$ gives $(a b)_{a b} = 1 \neq 0 = (b a)_{a b}$ in $\F_p$ (as $p$ is prime, $1 \neq 0$ in $\F_p$).
+\end{proof}
+
+We now prove the core leading-monomial theorem for powers of elements in $R_p$.
+
+\begin{theorem}[Shortlex Leading-Monomial Power Theorem, \code{pow_coeff_gt_and_eq}]
+\label{thm:pow-lead}
+Let $p \in \N$, let $x \in R_p$, and let $m \in W$ be an upper bound for the support of $x$ in the shortlex order:
+\[
+  \forall w \in \supp(x),\quad w \le_{\mathrm{sl}} m.
+\]
+Then for every $k \in \N$:
+\begin{enumerate}
+  \item $(x^k)_w = 0$ for every word $w \in W$ with $m^k <_{\mathrm{sl}} w$; and
+  \item $(x^k)_{m^k} = (x_m)^k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $k$. For $k = 0$, $x^0 = 1_{R_p} = 1 \cdot 1_W$ and $m^0 = 1_W$. If $1_W <_{\mathrm{sl}} w$ then $w \neq 1_W$ by irreflexivity, so $(x^0)_w = 0$; and $(x^0)_{1_W} = 1 = (x_m)^0$.
+
+Now assume both statements hold for $k$. By part~(1) of the inductive hypothesis and totality (\code{slLe_of_not_slLt}), every word $u \in \supp(x^k)$ satisfies $u \le_{\mathrm{sl}} m^k$. Recall the convolution formula in $R_p$:
+\[
+  (x^{k+1})_w = (x^k \cdot x)_w = \sum_{u \in \supp(x^k)} \sum_{v \in \supp(x)} [u v = w]\, (x^k)_u \, x_v.
+\]
+For part~(1), suppose $m^{k+1} <_{\mathrm{sl}} w$. For any $u \in \supp(x^k)$ and $v \in \supp(x)$, Lemma~\ref{lem:sl-order}(2) gives $u v \le_{\mathrm{sl}} m^k m = m^{k+1} <_{\mathrm{sl}} w$, so $u v \neq w$ by irreflexivity and transitivity. Every summand vanishes, giving $(x^{k+1})_w = 0$.
+
+For part~(2), take $w = m^{k+1} = m^k m$. For any $u \in \supp(x^k)$ and $v \in \supp(x)$:
+\begin{itemize}
+  \item If $u \neq m^k$, then $u <_{\mathrm{sl}} m^k$ and $v \le_{\mathrm{sl}} m$, so Lemma~\ref{lem:sl-order}(2) yields $u v <_{\mathrm{sl}} m^k m$, whence $u v \neq m^k m$.
+  \item If $u = m^k$ and $v \neq m$, then $v <_{\mathrm{sl}} m$, so left-monotonicity yields $m^k v <_{\mathrm{sl}} m^k m$, whence $m^k v \neq m^k m$.
+\end{itemize}
+Therefore the only possible nonzero term in the double sum is $(u, v) = (m^k, m)$, which contributes $(x^k)_{m^k} \cdot x_m = (x_m)^k \cdot x_m = (x_m)^{k+1}$ (if $m^k \notin \supp(x^k)$ or $m \notin \supp(x)$, both sides vanish).
+\end{proof}
+
+\begin{theorem}[Transcendence of Non-Scalars, \code{transcendental_of_not_mem_range}]
+\label{thm:transcendental}
+Let $p$ be a prime and let $x \in R_p \setminus \iota_p(\F_p)$ be any non-scalar element. Then $x$ is transcendental over $\F_p$: for every nonzero polynomial $g \in \F_p[X]$,
+\[
+  g.\mathrm{eval}_2(\iota_p, x) \neq 0 \quad \text{in } R_p.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $x \notin \iota_p(\F_p)$, there must exist a non-empty word $w_0 \in \supp(x)$ with $w_0 \neq 1_W$ (otherwise $x = \iota_p(x_{1_W})$). Thus $\supp(x)$ is nonempty, so by Lemma~\ref{lem:sl-order}(3) it contains a shortlex-maximum word $m \in \supp(x)$ with $w \le_{\mathrm{sl}} m$ for all $w \in \supp(x)$ and $x_m \neq 0$. Because $w_0 \neq 1_W$ has $|w_0| > 0$ and $w_0 \le_{\mathrm{sl}} m$, we have $|m| \ge |w_0| > 0$.
+
+Let $g \in \F_p[X]$ be nonzero with degree $d = \deg(g)$ and leading coefficient $g_d \neq 0$. Extracting the coefficient of the word $m^d$ in $g.\mathrm{eval}_2(\iota_p, x) = \sum_{k \in \supp(g)} \iota_p(g_k)\, x^k$ via \code{coeff_finset_sum} and \code{coeff_emb_mul} yields
+\[
+  \bigl(g.\mathrm{eval}_2(\iota_p, x)\bigr)_{m^d}
+  \;=\; \sum_{k \in \supp(g)} g_k \cdot (x^k)_{m^d}.
+\]
+For every $k \in \supp(g)$ with $k \neq d$, we have $k < d$, and since $|m| > 0$,
+\[
+  |m^k| = k |m| < d |m| = |m^d|,
+\]
+so $m^k <_{\mathrm{sl}} m^d$. By Theorem~\ref{thm:pow-lead}(1), $(x^k)_{m^d} = 0$ for all such $k < d$. Only the $k = d$ summand survives, and Theorem~\ref{thm:pow-lead}(2) gives
+\[
+  \bigl(g.\mathrm{eval}_2(\iota_p, x)\bigr)_{m^d}
+  \;=\; g_d \cdot (x^d)_{m^d}
+  \;=\; g_d \cdot (x_m)^d.
+\]
+Because $p$ is prime, $\F_p = \Z/p\Z$ is an integral domain; since $g_d \neq 0$ and $x_m \neq 0$, we conclude $g_d (x_m)^d \neq 0$, so $g.\mathrm{eval}_2(\iota_p, x) \neq 0$.
+\end{proof}
+
+\section{One-Pebble Back-and-Forth Transfer and Main Disproof}
+\label{sec:transfer}
+
+\subsection{Finite-Polynomial Agreement and 1-Pebble Bisimulation}
+
+Given any $\LOne$-formula $\varphi$, define its finite set of atomic integer polynomials $\polys(\varphi) \subseteq \Z[X]$ (\code{polys}) structurally:
+\begin{align*}
+  \polys(\bot) &= \emptyset, &
+  \polys(f(x)=0) &= \{f\},\\
+  \polys(\varphi_1 \to \varphi_2) &= \polys(\varphi_1) \cup \polys(\varphi_2), &
+  \polys(\forall x.\,\varphi) &= \polys(\varphi).
+\end{align*}
+For two unital rings $R, S$, a finite set $P \subseteq \Z[X]$, and elements $x \in R$, $y \in S$, we say that $x$ and $y$ \emph{agree on $P$} (\code{AgreeOn}) if
+\[
+  \mathrm{AgreeOn}(P, x, y) \;:\iff\; \forall f \in P,\quad
+  \bigl(f.\mathrm{eval}_2(\iota_R, x) = 0 \iff f.\mathrm{eval}_2(\iota_S, y) = 0\bigr).
+\]
+In the language of finite-variable model theory~\cite{barwise1977moschovakis,libkin2004elements}, $\mathrm{AgreeOn}(P, \cdot, \cdot)$ is a $P$-relativized $1$-pebble bisimulation whenever it satisfies the forth and back conditions.
+
+\begin{lemma}[1-Pebble Back-and-Forth Preservation, \code{holds_iff_of_agreeOn}]
+\label{lem:back-and-forth}
+Let $R$ and $S$ be unital rings and let $P \subseteq \Z[X]$ be a finite set of polynomials. Suppose that
+\begin{align*}
+  \text{\emph{(Forth)}} &\quad \forall x \in R,\; \exists y \in S,\; \mathrm{AgreeOn}(P, x, y),\\
+  \text{\emph{(Back)}}  &\quad \forall y \in S,\; \exists x \in R,\; \mathrm{AgreeOn}(P, x, y).
+\end{align*}
+Then for every formula $\psi \in \LOne$ with $\polys(\psi) \subseteq P$ and every pair $(x, y) \in R \times S$ satisfying $\mathrm{AgreeOn}(P, x, y)$,
+\[
+  R \models \psi(x) \iff S \models \psi(y).
+\]
+\end{lemma}
+
+\begin{proof}
+We induct on the structure of $\psi$:
+\begin{itemize}
+  \item $\psi = \bot$: Both sides are $\mathrm{False}$.
+  \item $\psi = (f(x) = 0)$: Since $f \in \polys(\psi) \subseteq P$, $\mathrm{AgreeOn}(P, x, y)$ directly gives $f(x) = 0 \iff f(y) = 0$.
+  \item $\psi = (\varphi_1 \to \varphi_2)$: Both $\polys(\varphi_1) \subseteq P$ and $\polys(\varphi_2) \subseteq P$, so the inductive hypotheses on $\varphi_1$ and $\varphi_2$ at $(x, y)$ immediately preserve the implication.
+  \item $\psi = (\forall x.\,\chi)$: Here $\polys(\chi) = \polys(\psi) \subseteq P$. Suppose $R \models (\forall x.\,\chi)(x)$, i.e.\ $R \models \chi(x')$ for all $x' \in R$. Given any $y' \in S$, the (Back) hypothesis supplies $x' \in R$ with $\mathrm{AgreeOn}(P, x', y')$, so the inductive hypothesis transfers $R \models \chi(x')$ to $S \models \chi(y')$. Conversely, if $S \models \chi(y')$ for all $y' \in S$, then for any $x' \in R$ the (Forth) hypothesis supplies $y' \in S$ with $\mathrm{AgreeOn}(P, x', y')$, transferring $S \models \chi(y')$ to $R \models \chi(x')$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Generic Witnesses in \texorpdfstring{$\F_p$}{Fp} and Proof of Theorems~\ref{thm:transfer} and~\ref{thm:main}}
+
+Because $\iota_p : \F_p \to R_p$ is an injective unital ring homomorphism, the composition $\iota_p \circ \iota_{\F_p}$ equals $\iota_{R_p}$ (\code{emb_comp_intCast}), so for every $y \in \F_p$ and every $f \in P$,
+\[
+  f.\mathrm{eval}_2(\iota_{R_p}, \iota_p(y)) = \iota_p\bigl(f.\mathrm{eval}_2(\iota_{\F_p}, y)\bigr),
+\]
+which vanishes iff $f.\mathrm{eval}_2(\iota_{\F_p}, y) = 0$. Hence $\mathrm{AgreeOn}(P, \iota_p(y), y)$ holds for every $y \in \F_p$ (\code{agreeOn_emb}), immediately discharging the (Back) condition and the scalar case of (Forth).
+
+To match the infinitely many transcendental non-scalars $x \in R_p \setminus \iota_p(\F_p)$, we only need a \emph{single} generic element $y_0 \in \F_p$ that avoids all roots of polynomials in $P$ whose reduction modulo $p$ is nonzero.
+
+\begin{lemma}[Existence of a Generic Element in $\F_p$, \code{exists_generic_zmod}]
+\label{lem:generic}
+Let $P \subseteq \Z[X]$ be a finite set of polynomials and let $p$ be a prime satisfying
+\[
+  \sum_{f \in P} \deg(f) < p.
+\]
+Then there exists $y_0 \in \F_p$ such that for every $f \in P$,
+\[
+  f.\mathrm{eval}_2(\iota_{\F_p}, y_0) = 0 \iff \bar{f} = 0 \text{ in } \F_p[X],
+\]
+where $\bar{f} = f.\mathrm{map}(\iota_{\F_p})$ is the coefficientwise reduction of $f$ modulo $p$.
+\end{lemma}
+
+\begin{proof}
+Define the finite set of ``bad'' elements in $\F_p$ by
+\[
+  \bad(P) \;:=\; \bigcup_{\substack{f \in P \\ \bar{f} \neq 0}} \roots_{\F_p}(\bar{f}).
+\]
+Since $\F_p$ is a field, every nonzero polynomial $\bar{f} \in \F_p[X]$ has at most $\deg(\bar{f}) \le \deg(f)$ roots in $\F_p$ (\code{Polynomial.card_roots'} and \code{Polynomial.natDegree_map_le}). Summing over $f \in P$ yields
+\[
+  |\bad(P)|
+  \;\le\; \sum_{\substack{f \in P \\ \bar{f} \neq 0}} |\roots_{\F_p}(\bar{f})|
+  \;\le\; \sum_{f \in P} \deg(f)
+  \;<\; p
+  \;=\; |\F_p|.
+\]
+By the pigeonhole principle, $\F_p \setminus \bad(P)$ is nonempty; pick any $y_0 \in \F_p \setminus \bad(P)$. For every $f \in P$, $f.\mathrm{eval}_2(\iota_{\F_p}, y_0) = \bar{f}(y_0)$. If $\bar{f} = 0$ then $\bar{f}(y_0) = 0$; conversely, if $\bar{f}(y_0) = 0$ and $\bar{f} \neq 0$, then $y_0 \in \roots_{\F_p}(\bar{f}) \subseteq \bad(P)$, contradicting $y_0 \notin \bad(P)$.
+\end{proof}
+
+Figure~\ref{fig:back-and-forth} illustrates the resulting $1$-pebble bisimulation between $R_p = \F_p\langle a, b\rangle$ and $\F_p$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  ringbox/.style={rounded corners=6pt,draw=black!75,thick,fill=gray!4},
+  scal/.style={circle,draw=blue!70!black,fill=blue!12,thick,minimum size=6.2mm,inner sep=0pt,font=\scriptsize},
+  genpt/.style={circle,draw=red!75!black,fill=red!18,very thick,minimum size=7.2mm,inner sep=0pt,font=\scriptsize\bfseries},
+  ncpt/.style={rectangle,rounded corners=3pt,draw=red!70!black,fill=red!8,thick,font=\scriptsize,inner xsep=4pt,inner ysep=2.5pt},
+  bimap/.style={<->,thick,blue!70!black},
+  colmap/.style={->,thick,red!75!black},
+  lbl/.style={font=\scriptsize,align=center}
+]
+  % Left box: Noncommutative algebra R_p = F_p<a, b>
+  \draw[ringbox] (-7.85, -2.55) rectangle (-1.65, 2.75);
+  \node[font=\small\bfseries] at (-4.75, 2.42) {Noncommutative $R_p = \F_p\langle a, b\rangle$};
+
+  % Scalar subring box inside R_p
+  \draw[rounded corners=4pt,draw=blue!55!black,dashed,fill=blue!4] (-7.50, 0.35) rectangle (-2.00, 2.02);
+  \node[lbl,blue!65!black] at (-4.75, 1.78) {Scalar copy $\iota_p(\F_p)$};
+  \node[scal] (s0) at (-6.75, 1.05) {$\iota_p(0)$};
+  \node[scal] (s1) at (-5.55, 1.05) {$\iota_p(1)$};
+  \node[lbl] at (-4.55, 1.05) {$\cdots$};
+  \node[scal] (sp) at (-3.25, 1.05) {$\iota_p(p{-}1)$};
+
+  % Non-scalar cloud inside R_p
+  \draw[rounded corners=4pt,draw=red!65!black,dashed,fill=red!4] (-7.50, -2.25) rectangle (-2.00, 0.05);
+  \node[lbl,red!70!black] at (-4.75, -0.22) {Non-scalars $R_p \setminus \iota_p(\F_p)$ (transcendental)};
+  \node[ncpt] (na) at (-6.60, -0.95) {$a$};
+  \node[ncpt] (nb) at (-5.45, -0.95) {$b$};
+  \node[ncpt] (nab) at (-3.55, -0.95) {$ab \neq ba$};
+  \node[ncpt] (nx) at (-4.75, -1.78) {$x = \sum c_w w$ (lead $m$, $|m|>0$)};
+
+  % Right box: Prime field F_p
+  \draw[ringbox] (1.65, -2.55) rectangle (8.05, 2.75);
+  \node[font=\small\bfseries] at (4.85, 2.42) {Prime Field $\F_p = \Z/p\Z$};
+
+  % All scalars in F_p top strip
+  \draw[rounded corners=4pt,draw=blue!55!black,dashed,fill=blue!4] (2.00, 0.35) rectangle (7.70, 2.02);
+  \node[lbl,blue!65!black] at (4.85, 1.78) {All elements $y \in \F_p$ (satisfies $\psi_p$)};
+  \node[scal] (f0) at (2.90, 1.05) {$0$};
+  \node[scal] (f1) at (4.15, 1.05) {$1$};
+  \node[lbl] at (5.20, 1.05) {$\cdots$};
+  \node[scal] (fp) at (6.45, 1.05) {$p{-}1$};
+
+  % Partition of F_p: generic witness y_0 on LEFT, bad(P) on RIGHT (no crossing arrows!)
+  \draw[rounded corners=4pt,draw=red!70!black,fill=red!5] (2.00, -2.25) rectangle (4.30, 0.05);
+  \node[lbl,red!70!black] at (3.15, -0.32) {$\F_p \setminus \bad(P) \neq \emptyset$};
+  \node[genpt] (y0) at (3.15, -1.15) {$y_0$};
+  \node[lbl,red!70!black] at (3.15, -1.88) {$f(y_0){=}0 \Leftrightarrow \bar{f}{=}0$};
+
+  \draw[rounded corners=4pt,draw=orange!70!black,fill=orange!5] (4.50, -2.25) rectangle (7.70, 0.05);
+  \node[lbl,orange!75!black] at (6.10, -0.35) {$\bad(P) = \bigcup_{\bar{f}\neq 0}\roots(\bar{f})$};
+  \node[lbl,orange!70!black] at (6.10, -1.05) {$|\bad(P)| \le \sum_{f\in P}\deg(f)$};
+  \node[lbl,orange!70!black] at (6.10, -1.72) {$= D(\varphi) < p$};
+
+  % Connecting arrows cleanly across central gap [-2.00, 2.00]
+  \draw[bimap] (-2.00, 1.15) -- node[above,lbl,blue!70!black]{\tcode{agreeOn_emb}\\Bijection $\iota_p(c) \leftrightarrow c$} (2.00, 1.15);
+  \draw[colmap] (-2.00, -1.15) -- node[above,lbl,red!75!black]{Forth collapse\\$x \mapsto y_0$} node[below,lbl,red!65!black]{$f(x){=}0 \Leftrightarrow \bar{f}{=}0$} (2.00, -1.15);
+
+  % Bottom summary banner
+  \node[rectangle,rounded corners=4pt,draw=teal!70!black,fill=teal!8,font=\footnotesize,inner xsep=8pt,inner ysep=4pt]
+    at (0.0, -3.18)
+    {$1$-pebble bisimulation on $P = \polys(\varphi)$ (\tcode{holds_iff_of_agreeOn}):\quad $\F_p \models \varphi \;\Longleftrightarrow\; \F_p\langle a, b\rangle \models \varphi$ (for every prime $p > D(\varphi)$).};
+\end{tikzpicture}%
+}
+\caption{Geometric schematic of the $1$-pebble back-and-forth game on $P = \polys(\varphi)$ between the noncommutative free associative algebra $R_p = \F_p\langle a, b\rangle$ and the prime field $\F_p$ when $p > D(\varphi) = \sum_{f \in P}\deg(f)$. Scalars match bijectively via $\iota_p(c) \leftrightarrow c$ (\code{agreeOn_emb}), while every transcendental non-scalar $x \in R_p \setminus \iota_p(\F_p)$ collapses onto a single generic point $y_0 \in \F_p \setminus \bad(P)$ (\code{transcendental_of_not_mem_range} + \code{exists_generic_zmod}).}
+\label{fig:back-and-forth}
+\end{figure}
+
+We can now complete the proofs of Theorems~\ref{thm:transfer} and~\ref{thm:main} in a few lines.
+
+\begin{proof}[Proof of Theorems~\ref{thm:transfer} and~\ref{thm:main} (\code{OMA.disproof})]
+Suppose for contradiction that $\varphi \in \mathrm{Sentence}$ is a greatest element of $A$, so that $\mathrm{ForcesCommutativity}(\varphi)$ holds and $\mathrm{ImpliesInRings}(\psi, \varphi)$ holds for every commutativity-forcing $\psi \in \mathrm{Sentence}$. Set $P := \polys(\varphi)$ and $D := \sum_{f \in P} \deg(f)$. By Euclid's theorem on the infinitude of primes (\code{Nat.exists_infinite_primes}), choose a prime $p \ge D + 1$, so $D < p$.
+
+First, by Propositions~\ref{prop:allnumeral-comm} and~\ref{prop:allnumeral-zmod}, the numeral sentence $\psi_p$ satisfies $\mathrm{ForcesCommutativity}(\psi_p)$ and $\F_p \models \psi_p$. Maximality of $\varphi$ implies $\mathrm{ImpliesInRings}(\psi_p, \varphi)$, hence
+\[
+  \F_p \models \varphi.
+\]
+Second, Lemma~\ref{lem:generic} supplies a generic witness $y_0 \in \F_p$ such that $f.\mathrm{eval}_2(\iota_{\F_p}, y_0) = 0 \iff \bar{f} = 0$ for every $f \in P$. We verify the (Forth) and (Back) conditions between $R_p = \F_p\langle a, b\rangle$ and $\F_p$ on $P$:
+\begin{itemize}
+  \item \emph{(Back)}: For any $y \in \F_p$, choose $x = \iota_p(y) \in R_p$; then $\mathrm{AgreeOn}(P, \iota_p(y), y)$ holds by \code{agreeOn_emb}.
+  \item \emph{(Forth)}: Let $x \in R_p$. If $x = \iota_p(c)$ for some $c \in \F_p$, choose $y = c$; again $\mathrm{AgreeOn}(P, x, c)$ holds. Otherwise $x \notin \iota_p(\F_p)$, and we choose $y = y_0$. For every $f \in P$, compatibility of $\iota_p$ with $\iota_{R_p}$ (\code{emb_comp_intCast}) yields
+  \[
+    f.\mathrm{eval}_2(\iota_{R_p}, x) = \bar{f}.\mathrm{eval}_2(\iota_p, x).
+  \]
+  By Theorem~\ref{thm:transcendental}, $\bar{f}.\mathrm{eval}_2(\iota_p, x) = 0 \iff \bar{f} = 0$, which by choice of $y_0$ holds iff $f.\mathrm{eval}_2(\iota_{\F_p}, y_0) = 0$. Hence $\mathrm{AgreeOn}(P, x, y_0)$.
+\end{itemize}
+In particular, since $\iota_p(0) = 0$, we have $\mathrm{AgreeOn}(P, 0_{R_p}, 0_{\F_p})$. Applying Lemma~\ref{lem:back-and-forth} to $\varphi$ (with $\polys(\varphi) = P$) yields the equivalence of Theorem~\ref{thm:transfer},
+\[
+  R_p \models \varphi \iff \F_p \models \varphi,
+\]
+and therefore $R_p \models \varphi$. Because $\varphi$ forces commutativity, $R_p$ must be commutative---contradicting Lemma~\ref{lem:nc-noncomm} ($a b \neq b a$ in $R_p$). Thus no greatest commutativity-forcing one-variable sentence exists.
+\end{proof}
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Architecture and Hygiene}
+
+The entire proof resides in a single self-contained Lean~4 file (\code{lean/mo-499500.lean}, $549$ lines, $23{,}545$ bytes) paired with the verbatim upstream statement (\code{lean/OMAStatements/S_mo_499500.lean}, $43$ lines, $1{,}514$ bytes), with cryptographic SHA-256 digests:
+\begin{align*}
+  \text{Proof SHA-256:} &\quad \texttt{\small 02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d},\\
+  \text{Statement SHA-256:} &\quad \texttt{\small ea047eb23a658de46fce5a40b58fbfda8cc3465977f6ff75301f70c932edf1df}.
+\end{align*}
+Checked under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020lean} (commit \code{0df444a3}), the formalization contains $31$ theorems and lemmas, $9$ definitions/abbreviations, and $1$ typeclass instance (\texttt{\small DecidableEq (FreeMonoid Bool)}), satisfying strict kernel hygiene: zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{implemented_by}, or \code{partial}, relying exclusively on Lean~4's standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+Figure~\ref{fig:dag} maps the four modular pillars of \code{lean/mo-499500.lean}, and Table~\ref{tab:traceability} provides exact line-level traceability between every result in this manuscript and its machine-checked Lean~4 declaration.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle,rounded corners=3pt,draw=black!75,thick,align=center,font=\scriptsize,minimum height=8.5mm,inner xsep=5pt,inner ysep=3pt},
+  p1/.style={box,fill=blue!8,draw=blue!60!black,minimum width=3.5cm},
+  p2/.style={box,fill=teal!8,draw=teal!60!black,minimum width=3.75cm},
+  p3/.style={box,fill=orange!10,draw=orange!70!black,minimum width=3.85cm},
+  p4/.style={box,fill=purple!8,draw=purple!60!black,minimum width=3.75cm},
+  goal/.style={box,fill=red!10,draw=red!70!black,font=\scriptsize\bfseries,minimum width=6.6cm,minimum height=9.5mm},
+  arr/.style={->,thick,black!70}
+]
+  % Top row: 4 pillars with generous spacing
+  \node[p1] (sl) at (-7.1, 3.2) {\tcode{lexLt}, \tcode{slLt}, \tcode{slLe}\\Shortlex total order + append};
+  \node[p2] (nc) at (-2.4, 3.2) {\tcode{NCRing}, \tcode{emb}, \tcode{emb_injective}\\$R_p = \F_p\langle a, b\rangle$};
+  \node[p3] (num) at (2.4, 3.2) {\tcode{isNumeralBelow}, \tcode{allNumeral}\\$\psi_m \equiv \forall x\,\bigvee_{k<m}(x=k)$};
+  \node[p4] (bf) at (7.1, 3.2) {\tcode{polys}, \tcode{AgreeOn}\\Finite polynomial signature $P$};
+
+  % Middle row
+  \node[p1] (maxw) at (-7.1, 1.55) {\tcode{exists_slMax}\\ \tcode{toList_pow_length}};
+  \node[p2] (pow) at (-2.4, 1.55) {\tcode{pow_coeff_gt_and_eq}\\$(x^k)_{m^k} = (x_m)^k$};
+  \node[p3] (numok) at (2.4, 1.55) {\tcode{allNumeral_forcesCommutativity}\\ \tcode{allNumeral_holds_zmod}};
+  \node[p4] (gen) at (7.1, 1.55) {\tcode{exists_generic_zmod}\\$|\bad(P)| \le D(\varphi) < p$};
+
+  % Lower-middle row
+  \node[p2] (tr) at (-2.4, 0.0) {\tcode{transcendental_of_not_mem_range}\\ \& \tcode{ncRing_noncomm}};
+  \node[p4] (hiff) at (7.1, 0.0) {\tcode{holds_iff_of_agreeOn}\\ \& \tcode{agreeOn_emb}};
+
+  % Final goal
+  \node[goal] (disproof) at (0, -1.6) {\tcode{OMA.disproof} : $\neg\,\text{\tcode{OMA.S_mo_499500.main}}$\\$\F_p \models \psi_p \Rightarrow \F_p \models \varphi \Leftrightarrow R_p \models \varphi \Rightarrow a b = b a\;\bot$};
+
+  % Arrows
+  \draw[arr] (sl) -- (maxw);
+  \draw[arr] (nc) -- (pow);
+  \draw[arr] (maxw.east) -- (pow.west);
+  \draw[arr] (pow) -- (tr);
+  \draw[arr] (num) -- (numok);
+  \draw[arr] (bf) -- (gen);
+  \draw[arr] (bf.south east) -- ++(0.35,-0.35) |- (hiff.east);
+  \draw[arr] (gen) -- (hiff);
+
+  \draw[arr] (tr.south) -- ++(0,-0.52) -| ([xshift=-1.6cm]disproof.north);
+  \draw[arr] (numok.south) -- ++(0,-2.07) -| ([xshift=0.3cm]disproof.north);
+  \draw[arr] (hiff.south) -- ++(0,-0.52) -| ([xshift=1.9cm]disproof.north);
+\end{tikzpicture}%
+}
+\caption{Modular dependency graph of the $549$-line Lean~4 formalization \code{lean/mo-499500.lean}. Four self-contained pillars---shortlex word order, leading-monomial transcendence in $\F_p\langle a, b\rangle$, Jacobson-free numeral sentences $\psi_p$, and the $1$-pebble back-and-forth game on $P = \polys(\varphi)$---converge directly into \code{OMA.disproof}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript results to Lean~4 declarations in \code{lean/mo-499500.lean}.}
+\label{tab:traceability}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\tcode{MO499500Disproof.*}) & Line(s) & Proof Method \\
+\midrule
+Lexicographic comparator & \tcode{lexLt}, \tcode{lexLt_irrefl}--\tcode{lexLt_append_left} & 12--62 & List induction \\
+Lem.~\ref{lem:sl-order} (Shortlex order) & \tcode{slLt}, \tcode{slLe}, \tcode{slLt_irrefl}--\tcode{slLe_append} & 64--129 & Length + \tcode{lexLt} \\
+Lem.~\ref{lem:sl-order}(3) (Maxima/powers) & \tcode{exists_slMax}, \tcode{toList_pow_length} & 131, 161 & \tcode{Finset} / $\N$ induction \\
+Free algebra $R_p = \F_p\langle a,b\rangle$ & \tcode{NCRing}, \tcode{emb}, \tcode{emb_injective} & 170--182 & \tcode{MonoidAlgebra} \\
+Coefficient linearity & \tcode{coeff_emb_mul}, \tcode{coeff_finset_sum} & 184, 197 & \tcode{Finsupp} sums \\
+Thm.~\ref{thm:pow-lead} (Leading power) & \tcode{pow_coeff_gt_and_eq} & 205 & Convolution induction \\
+Thm.~\ref{thm:transcendental} (Transcendence) & \tcode{transcendental_of_not_mem_range} & 303 & Lead word $m^d$, domain \\
+Lem.~\ref{lem:nc-noncomm} (Noncommutativity) & \tcode{ncRing_noncomm} & 356 & Words $ab \neq ba$ \\
+Numeral family $\theta_m, \psi_m$ & \tcode{isNumeralBelow}, \tcode{allNumeral} & 370, 376 & Recursive AST \\
+Lem.~\ref{lem:numeral-holds} (Numeral semantics) & \tcode{isNumeralBelow_holds} & 379 & Induction on $m$ \\
+Prop.~\ref{prop:allnumeral-comm} ($\psi_m \in A$) & \tcode{allNumeral_forcesCommutativity} & 398 & \tcode{Nat.cast_mul} + \tcode{mul_comm} \\
+Prop.~\ref{prop:allnumeral-zmod} ($\F_p \models \psi_p$) & \tcode{allNumeral_holds_zmod} & 405 & \tcode{ZMod.natCast_zmod_val} \\
+Polynomial set \& agreement & \tcode{polys}, \tcode{AgreeOn}, \tcode{agreeOn_emb} & 411, 417, 451 & Homomorphism \tcode{emb} \\
+Lem.~\ref{lem:back-and-forth} (1-pebble game) & \tcode{holds_iff_of_agreeOn} & 421 & Formula induction \\
+Lem.~\ref{lem:generic} (Generic $y_0 \in \F_p$) & \tcode{exists_generic_zmod} & 461 & Root-count pigeonhole \\
+Thm.~\ref{thm:main} (Main disproof) & \tcode{OMA.disproof} & 508 & Prime $p > D$, transfer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Stdlib-Only Python Verification}
+
+To provide dual assurance sharing zero code with Lean~4, we implemented a standalone Python~3 verifier (\code{scripts/01_verify_artifact.py}) using only the standard library. Executing in $0.20\text{ s}$ total, it independently certifies static Lean hygiene alongside three concrete algebraic and model-theoretic layers (archived in \code{reports/verification_report.json}):
+\begin{enumerate}
+  \item \textbf{Shortlex order axioms ($0.003\text{ s}$):} Enumerates all $15$ binary words of length $\le 3$ and exhaustively checks $15$ irreflexivity instances, $225$ trichotomy pairs, $1{,}575$ transitivity triples, and $3{,}150$ two-sided concatenation monotonicity instances, confirming exact agreement with the length-then-lexicographic key.
+  \item \textbf{Noncommutative algebra $\F_p\langle a, b\rangle$ and transcendence ($0.178\text{ s}$):} Implements exact sparse arithmetic in $\F_p\langle a, b\rangle$ across $8$ primes $p \in \{2, 3, 5, 7, 11, 13, 17, 19\}$. For every prime it verifies $a b \neq b a$ ($8$ witnesses), checks Theorem~\ref{thm:pow-lead} across $6$ diverse non-scalar elements and exponents $0 \le k \le 4$ ($240$ power checks), and verifies Theorem~\ref{thm:transcendental} on $6$ nonzero polynomials of degrees $1$--$4$ ($288$ transcendence evaluations), confirming that every evaluation has exact shortlex-leading word $m^d$ and nonzero coefficient $g_d (x_m)^d \bmod p$.
+  \item \textbf{Logic semantics, prime transfer, and tight boundary sharpness ($0.004\text{ s}$):} Implements the exact AST evaluator for \code{Formula.Holds} over $\F_p$, over $2 \times 2$ matrix rings $M_2(\F_p)$ ($p \in \{2, 3\}$), and over $\F_p\langle a, b\rangle$ (via its complete classification of $1$-types into the $p$ scalars plus the single transcendental type). Across all $8$ primes, $\psi_p = \text{\code{allNumeral}}$ holds in $\F_p$ and fails in $\F_p\langle a, b\rangle$ (and in $M_2(\F_p)$ for $p \in \{2, 3\}$). Across $12$ benchmark sentences---including numeral sentences, Jacobson sentences, disjunctions, and nested-quantifier sentences---tested at $3$ consecutive primes $p > D(\varphi)$ each ($36$ prime-transfer checks), the verifier constructs explicit generic witnesses $y_0 \in \F_p \setminus \bad(P)$ and confirms $\F_p \models \varphi \iff \F_p\langle a, b\rangle \models \varphi$ in every single case. Finally, $5$ boundary witnesses at $p = D(\varphi)$ ($\psi_2, \psi_3, \psi_5$, Boolean $x^2 - x = 0$ at $p = 2$, and cubic $x^3 - x = 0$ at $p = 3$) confirm that $\F_p \models \varphi$ while $\F_p\langle a, b\rangle \not\models \varphi$, demonstrating sharpness of $p > D(\varphi)$. Table~\ref{tab:transfer} summarizes representative benchmark rows.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Independent Python verification (\code{01_verify_artifact.py}) of Theorem~\ref{thm:transfer} and boundary sharpness on representative $\LOne$-sentences. For every prime $p > D(\varphi)$, an explicit generic element $y_0 \in \F_p \setminus \bad(P)$ guarantees $\F_p \models \varphi \iff \F_p\langle a, b\rangle \models \varphi$, whereas at the tight boundary $p = D(\varphi)$ (bottom block) the two rings diverge.}
+\label{tab:transfer}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrccc@{}}
+\toprule
+Sentence $\varphi \in \LOne$ & $|P|$ & $D(\varphi)$ & Prime $p$ & $|\bad(P)|$ & $y_0$ & $\F_p \models \varphi$ & $R_p \models \varphi$ \\
+\midrule
+$\psi_2 = \text{\tcode{allNumeral}}\;2$ & $2$ & $2$ & $3$ & $2$ & $2$ & \textsf{F} & \textsf{F} \\
+$\psi_5 = \text{\tcode{allNumeral}}\;5$ & $5$ & $5$ & $7$ & $5$ & $5$ & \textsf{F} & \textsf{F} \\
+Jacobson Boolean: $\forall x\,(x^2 - x = 0)$ & $1$ & $2$ & $3$ & $2$ & $2$ & \textsf{F} & \textsf{F} \\
+Jacobson Cubic: $\forall x\,(x^3 - x = 0)$ & $1$ & $3$ & $5$ & $3$ & $2$ & \textsf{F} & \textsf{F} \\
+Jacobson Quartic: $\forall x\,(x^4 - x = 0)$ & $1$ & $4$ & $7$ & $4$ & $3$ & \textsf{F} & \textsf{F} \\
+Disjunction: $(\forall x, x^2{=}x) \lor \psi_5$ & $6$ & $7$ & $11$ & $5$ & $5$ & \textsf{F} & \textsf{F} \\
+Nested: $(\exists x, x^2{=}2) \to (\forall x, x^3{=}x)$ & $2$ & $5$ & $11$ & $3$ & $2$ & \textsf{T} & \textsf{T} \\
+Existential: $\exists x\,(x^2 + 1 = 0)$ & $1$ & $2$ & $5$ & $2$ & $0$ & \textsf{T} & \textsf{T} \\
+Generic-true: $\exists x\,(x^2{\neq}x \land x^3{\neq}1)$ & $2$ & $5$ & $7$ & $4$ & $3$ & \textsf{T} & \textsf{T} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Tight boundary sharpness witnesses ($p = D(\varphi)$, no generic element available):}} \\
+$\psi_2 = \text{\tcode{allNumeral}}\;2$ & $2$ & $2$ & $2$ & $2$ & --- & \textsf{T} & \textsf{F} \\
+$\psi_5 = \text{\tcode{allNumeral}}\;5$ & $5$ & $5$ & $5$ & $5$ & --- & \textsf{T} & \textsf{F} \\
+Jacobson Boolean: $\forall x\,(x^2 - x = 0)$ & $1$ & $2$ & $2$ & $2$ & --- & \textsf{T} & \textsf{F} \\
+Jacobson Cubic: $\forall x\,(x^3 - x = 0)$ & $1$ & $3$ & $3$ & $3$ & --- & \textsf{T} & \textsf{F} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+On December~3, 2026, an automated primary-source audit (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}) queried primary sources directly: (i)~at commit \code{29f946d4efca} of \code{lefttosolve2/open-math-agents}, \code{statements/mo-499500.lean} (formalized by \code{@AndrewG179}) is present while \code{proofs/mo-499500.lean} is not merged on \code{main}; (ii)~via the StackExchange API, MathOverflow Question~499500~\cite{mo499500} (posted August~23, 2025) has \texttt{\small answer\_count = 0} (\texttt{\small is\_answered = false}); (iii)~queries against the Zenodo, arXiv, and OpenAlex APIs returned no published preprint providing a formally verified disproof of MathOverflow Question~499500. During the automated audit window, the live \code{lefttosolve.com/api/pending} queue endpoint returned HTTP~503 (\texttt{\small Service Unavailable}), while unmerged community pull requests targeting \code{proofs/mo-499500.lean} remained open on GitHub.
+
+In the interest of full methodological transparency, AI-assisted formalization, verification scripting, and manuscript editing tools were utilized during proof engineering and preparation of this preprint; mathematical validity rests solely on the machine-checked Lean~4 kernel proof and the independent pure-Python verification. All source files and audit logs are publicly archived at \href{https://github.com/h1neolzr7f/ring-commutativity-one-variable-sentence}{\code{github.com/h1neolzr7f/ring-commutativity-one-variable-sentence}}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+We have established a completely self-contained, machine-checked negative answer to the first half of MathOverflow Question~499500~\cite{mo499500}: over the theory of unital rings in $\LR = \{+, \cdot, -, 0, 1\}$, there is no greatest one-variable sentence forcing commutativity. By combining the Jacobson-free numeral family $\psi_p$, shortlex leading-monomial transcendence in the free associative algebra $\F_p\langle a, b\rangle$, and a quantitative $1$-pebble back-and-forth game over the finite polynomial signature $P = \polys(\varphi)$, we showed that any sentence $\varphi \in \LOne$ holding in $\F_p$ for a single prime $p > \sum_{f \in P}\deg(f)$ automatically holds in the noncommutative ring $\F_p\langle a, b\rangle$, and therefore cannot force commutativity.
+
+Two natural directions arise from this formalization:
+\begin{enumerate}
+  \item \textbf{Reusable formalized tools for free algebras and finite-variable logic:} Both the shortlex leading-monomial transcendence proof for $\mathrm{MonoidAlgebra}\;(\Z/p\Z)\;(\mathrm{FreeMonoid}\;\mathrm{Bool})$ and the finite-signature $1$-pebble bisimulation lemma \code{holds_iff_of_agreeOn} are entirely modular and extend directly to free associative algebras over any integral domain (including $\Z\langle a, b\rangle$ and $\F_q\langle a, b\rangle$) and to general finite-variable model-theoretic transfer arguments in Lean~4.
+  \item \textbf{The dual lattice $B$ of one-variable consequences of commutativity:} As highlighted in Remark~\ref{rem:scope}, the companion question of MathOverflow~499500---whether the set $B$ of $\LOne$-sentences \emph{implied by} commutativity has a least (strongest) element---remains an intriguing open problem~\cite{mo499500,mo498802}. Unlike $A$, where finite prime fields $\F_p$ already witness arbitrarily weak commutativity-forcing sentences via $\psi_p$, analyzing $B$ requires controlling the full one-variable theory of arbitrary commutative rings versus noncommutative rings (such as matrix rings or Weyl algebras) that may satisfy subtle existential polynomial identities.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors thank Noah Schweber for posing MathOverflow Questions~498802 and~499500~\cite{mo498802,mo499500}, \code{@AndrewG179} for formalizing \code{OMA.S_mo_499500.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\footnotesize
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

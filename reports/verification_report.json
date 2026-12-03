@@ -1,0 +1,504 @@
+{
+  "problem_id": "mo-499500",
+  "proof_file": "lean/mo-499500.lean",
+  "statement_file": "lean/OMAStatements/S_mo_499500.lean",
+  "proof_sha256": "02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d",
+  "statement_sha256": "ea047eb23a658de46fce5a40b58fbfda8cc3465977f6ff75301f70c932edf1df",
+  "static_hygiene": {
+    "proof_lines": 549,
+    "proof_bytes": 23545,
+    "statement_lines": 43,
+    "statement_bytes": 1514,
+    "theorem_and_lemma_count": 31,
+    "definition_and_abbrev_count": 9,
+    "instance_count": 1,
+    "forbidden_token_hits": {},
+    "has_exact_oma_disproof_signature": true,
+    "imports_statement_module": true
+  },
+  "shortlex_verification": {
+    "max_word_length": 3,
+    "words_checked": 15,
+    "irreflexivity_checks": 15,
+    "trichotomy_pairs_checked": 225,
+    "transitivity_triples_checked": 1575,
+    "two_sided_append_monotonicity_checks": 3150,
+    "elapsed_sec": 0.003
+  },
+  "nc_algebra_verification": {
+    "primes_tested": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19
+    ],
+    "noncommutativity_witnesses_verified": 8,
+    "leading_monomial_power_checks": 240,
+    "transcendence_evaluations_verified": 288,
+    "elapsed_sec": 0.1784
+  },
+  "logic_transfer_verification": {
+    "numeral_sentences_verified": 8,
+    "numeral_sentence_table": [
+      {
+        "p": 2,
+        "degree_sum": 2,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": false
+      },
+      {
+        "p": 3,
+        "degree_sum": 3,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": false
+      },
+      {
+        "p": 5,
+        "degree_sum": 5,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": null
+      },
+      {
+        "p": 7,
+        "degree_sum": 7,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": null
+      },
+      {
+        "p": 11,
+        "degree_sum": 11,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": null
+      },
+      {
+        "p": 13,
+        "degree_sum": 13,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": null
+      },
+      {
+        "p": 17,
+        "degree_sum": 17,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": null
+      },
+      {
+        "p": 19,
+        "degree_sum": 19,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false,
+        "holds_in_M2_Fp": null
+      }
+    ],
+    "sentences_tested_for_transfer": 12,
+    "total_transfer_prime_checks": 36,
+    "transfer_table": [
+      {
+        "name": "allNumeral(2)",
+        "num_polys": 2,
+        "degree_sum": 2,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 3,
+        "transfer_tests": [
+          {
+            "p": 3,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 5,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 7,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "allNumeral(3)",
+        "num_polys": 3,
+        "degree_sum": 3,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 5,
+        "transfer_tests": [
+          {
+            "p": 5,
+            "bad_count": 3,
+            "generic_y0": 3,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 7,
+            "bad_count": 3,
+            "generic_y0": 3,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 11,
+            "bad_count": 3,
+            "generic_y0": 3,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "allNumeral(5)",
+        "num_polys": 5,
+        "degree_sum": 5,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 7,
+        "transfer_tests": [
+          {
+            "p": 7,
+            "bad_count": 5,
+            "generic_y0": 5,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 11,
+            "bad_count": 5,
+            "generic_y0": 5,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 13,
+            "bad_count": 5,
+            "generic_y0": 5,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "allNumeral(7)",
+        "num_polys": 7,
+        "degree_sum": 7,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 11,
+        "transfer_tests": [
+          {
+            "p": 11,
+            "bad_count": 7,
+            "generic_y0": 7,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 13,
+            "bad_count": 7,
+            "generic_y0": 7,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 17,
+            "bad_count": 7,
+            "generic_y0": 7,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "Jacobson Boolean: forall x, x^2 - x = 0",
+        "num_polys": 1,
+        "degree_sum": 2,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 3,
+        "transfer_tests": [
+          {
+            "p": 3,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 5,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 7,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "Jacobson Cubic: forall x, x^3 - x = 0",
+        "num_polys": 1,
+        "degree_sum": 3,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 5,
+        "transfer_tests": [
+          {
+            "p": 5,
+            "bad_count": 3,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 7,
+            "bad_count": 3,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 11,
+            "bad_count": 3,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "Jacobson Quartic: forall x, x^4 - x = 0",
+        "num_polys": 1,
+        "degree_sum": 4,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 5,
+        "transfer_tests": [
+          {
+            "p": 5,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 7,
+            "bad_count": 4,
+            "generic_y0": 3,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 11,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "Disjunction: Boolean v allNumeral(5)",
+        "num_polys": 6,
+        "degree_sum": 7,
+        "forces_commutativity": true,
+        "first_prime_gt_D": 11,
+        "transfer_tests": [
+          {
+            "p": 11,
+            "bad_count": 5,
+            "generic_y0": 5,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 13,
+            "bad_count": 5,
+            "generic_y0": 5,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 17,
+            "bad_count": 5,
+            "generic_y0": 5,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "Nested: (exists x, x^2 - 2 = 0) -> (forall x, x^3 - x = 0)",
+        "num_polys": 2,
+        "degree_sum": 5,
+        "forces_commutativity": false,
+        "first_prime_gt_D": 7,
+        "transfer_tests": [
+          {
+            "p": 7,
+            "bad_count": 5,
+            "generic_y0": 2,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 11,
+            "bad_count": 3,
+            "generic_y0": 2,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          },
+          {
+            "p": 13,
+            "bad_count": 3,
+            "generic_y0": 2,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          }
+        ]
+      },
+      {
+        "name": "Existential quadratic: exists x, x^2 + 1 = 0",
+        "num_polys": 1,
+        "degree_sum": 2,
+        "forces_commutativity": false,
+        "first_prime_gt_D": 3,
+        "transfer_tests": [
+          {
+            "p": 3,
+            "bad_count": 0,
+            "generic_y0": 0,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          },
+          {
+            "p": 5,
+            "bad_count": 2,
+            "generic_y0": 0,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          },
+          {
+            "p": 7,
+            "bad_count": 0,
+            "generic_y0": 0,
+            "holds_in_Fp": false,
+            "holds_in_Fp_ab": false
+          }
+        ]
+      },
+      {
+        "name": "Generic-true: exists x, (x^2 - x != 0) & (x^3 - 1 != 0)",
+        "num_polys": 2,
+        "degree_sum": 5,
+        "forces_commutativity": false,
+        "first_prime_gt_D": 7,
+        "transfer_tests": [
+          {
+            "p": 7,
+            "bad_count": 4,
+            "generic_y0": 3,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          },
+          {
+            "p": 11,
+            "bad_count": 2,
+            "generic_y0": 2,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          },
+          {
+            "p": 13,
+            "bad_count": 4,
+            "generic_y0": 2,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          }
+        ]
+      },
+      {
+        "name": "Constant char: (5 = 0) -> (exists x, x^2 - 2 != 0)",
+        "num_polys": 2,
+        "degree_sum": 2,
+        "forces_commutativity": false,
+        "first_prime_gt_D": 3,
+        "transfer_tests": [
+          {
+            "p": 3,
+            "bad_count": 0,
+            "generic_y0": 0,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          },
+          {
+            "p": 5,
+            "bad_count": 0,
+            "generic_y0": 0,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          },
+          {
+            "p": 7,
+            "bad_count": 2,
+            "generic_y0": 0,
+            "holds_in_Fp": true,
+            "holds_in_Fp_ab": true
+          }
+        ]
+      }
+    ],
+    "boundary_sharpness_witnesses": [
+      {
+        "name": "allNumeral(2)",
+        "p_eq_D": 2,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false
+      },
+      {
+        "name": "allNumeral(3)",
+        "p_eq_D": 3,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false
+      },
+      {
+        "name": "allNumeral(5)",
+        "p_eq_D": 5,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false
+      },
+      {
+        "name": "Jacobson Boolean (x^2 - x = 0)",
+        "p_eq_D": 2,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false
+      },
+      {
+        "name": "Jacobson Cubic (x^3 - x = 0)",
+        "p_eq_D": 3,
+        "holds_in_Fp": true,
+        "holds_in_Fp_ab": false
+      }
+    ],
+    "elapsed_sec": 0.0044
+  },
+  "total_elapsed_sec": 0.1978,
+  "all_checks_passed": true
+}

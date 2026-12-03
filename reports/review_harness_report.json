@@ -1,0 +1,134 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (02408118e4f61f11d98fa286f40f281c0e12ad12a2963095851b17d40aa97a6d)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (ea047eb23a658de46fce5a40b58fbfda8cc3465977f6ff75301f70c932edf1df)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Proof lines (549)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Proof bytes (23{,}545)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement lines (43)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement bytes (1{,}514)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (31)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition/abbrev count (9)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Instance count (1)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Shortlex append checks (3{,}150)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Leading-monomial power checks (240)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Transcendence evaluations (288)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Transfer prime checks (36)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Boundary sharpness witnesses (5)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (40 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Noah Schweber, @AndrewG179, and notes dual lattice B scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 405014
+      }
+    }
+  }
+}
